@@ -1,0 +1,43 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.medtech:psn >---------------------------
+[INFO] Building pandemic-supply-network 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ psn ---
+[INFO] Deleting C:\Users\bhavi\.gemini\antigravity\scratch\pandemic-supply-network\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ psn ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ psn ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 25 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/bhavi/.gemini/antigravity/scratch/pandemic-supply-network/src/main/java/com/medtech/psn/exception/GlobalExceptionHandler.java:[29,55] cannot find symbol
+  symbol:   variable BAD_VALUE
+  location: class org.springframework.http.HttpStatus
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.359 s
+[INFO] Finished at: 2026-03-28T19:32:28+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project psn: Compilation failure
+[ERROR] /C:/Users/bhavi/.gemini/antigravity/scratch/pandemic-supply-network/src/main/java/com/medtech/psn/exception/GlobalExceptionHandler.java:[29,55] cannot find symbol
+[ERROR]   symbol:   variable BAD_VALUE
+[ERROR]   location: class org.springframework.http.HttpStatus
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

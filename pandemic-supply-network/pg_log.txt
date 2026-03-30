@@ -1,0 +1,331 @@
+[INFO] Scanning for projects...
+Downloading from central: https://repo.maven.apache.org/maven2/io/github/git-commit-id/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/jooq/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/flywaydb/maven-metadata.xml
+Progress (1): 249 BProgress (2): 249 B | 234 BProgress (3): 249 B | 234 B | 255 BProgress (4): 249 B | 234 B | 255 B | 398 B                                           Downloaded from central: https://repo.maven.apache.org/maven2/org/flywaydb/maven-metadata.xml (234 B at 221 B/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/io/github/git-commit-id/maven-metadata.xml (255 B at 241 B/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jooq/maven-metadata.xml (398 B at 375 B/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/maven-metadata.xml (249 B at 234 B/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/liquibase/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/graalvm/buildtools/maven-metadata.xml
+Progress (1): 375 BProgress (2): 375 B | 394 BProgress (3): 375 B | 394 B | 242 B                                   Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/maven-metadata.xml (375 B at 7.2 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/graalvm/buildtools/maven-metadata.xml (242 B at 4.7 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/liquibase/maven-metadata.xml (394 B at 7.2 kB/s)
+[INFO] 
+[INFO] --------------------------< com.medtech:psn >---------------------------
+[INFO] Building pandemic-supply-network 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.4:run (default-cli) > test-compile @ psn >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ psn ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ psn ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ psn ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ psn ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< spring-boot:3.2.4:run (default-cli) < test-compile @ psn <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.4:run (default-cli) @ psn ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.4)
+
+2026-03-29T13:14:07.621+05:30  INFO 28152 --- [pandemic-supply-network] [           main] c.m.p.PandemicSupplyNetworkApplication   : Starting PandemicSupplyNetworkApplication using Java 17.0.15 with PID 28152 (C:\Users\bhavi\.gemini\antigravity\scratch\pandemic-supply-network\target\classes started by bhavi in C:\Users\bhavi\.gemini\antigravity\scratch\pandemic-supply-network)
+2026-03-29T13:14:07.626+05:30  INFO 28152 --- [pandemic-supply-network] [           main] c.m.p.PandemicSupplyNetworkApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-03-29T13:14:09.334+05:30  INFO 28152 --- [pandemic-supply-network] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-29T13:14:09.473+05:30  INFO 28152 --- [pandemic-supply-network] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 125 ms. Found 4 JPA repository interfaces.
+2026-03-29T13:14:10.552+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-29T13:14:10.579+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-29T13:14:10.579+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-03-29T13:14:10.715+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-29T13:14:10.718+05:30  INFO 28152 --- [pandemic-supply-network] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2989 ms
+2026-03-29T13:14:10.988+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-29T13:14:11.113+05:30  INFO 28152 --- [pandemic-supply-network] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-03-29T13:14:11.182+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-29T13:14:11.581+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-29T13:14:11.627+05:30  INFO 28152 --- [pandemic-supply-network] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-29T13:14:11.943+05:30  INFO 28152 --- [pandemic-supply-network] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@66234b0f
+2026-03-29T13:14:11.944+05:30  INFO 28152 --- [pandemic-supply-network] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-29T13:14:13.584+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table allocation_logs (
+        id uuid not null,
+        allocated_at timestamp(6),
+        quantity_allocated integer not null,
+        request_id uuid not null,
+        vendor_id uuid not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table hospitals (
+        id uuid not null,
+        contact_info varchar(255),
+        latitude float(53) not null,
+        longitude float(53) not null,
+        name varchar(255) not null,
+        urgency_level integer,
+        primary key (id)
+    )
+Hibernate: 
+    create table resource_requests (
+        id uuid not null,
+        created_at timestamp(6),
+        quantity_requested integer not null,
+        resource_type varchar(255) not null check (resource_type in ('OXYGEN','VENTILATOR','HOSPITAL_BED','MEDICINE','PPE_KIT')),
+        status varchar(255) not null check (status in ('PENDING','ALLOCATED','PARTIALLY_ALLOCATED','DELIVERED','CANCELLED')),
+        hospital_id uuid not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table vendor_inventory (
+        vendor_id uuid not null,
+        quantity integer,
+        resource_type smallint not null check (resource_type between 0 and 4),
+        primary key (vendor_id, resource_type)
+    )
+Hibernate: 
+    create table vendors (
+        id uuid not null,
+        latitude float(53) not null,
+        longitude float(53) not null,
+        name varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists allocation_logs 
+       add constraint FKbeyftpttlywp39py6mjwnhnf2 
+       foreign key (request_id) 
+       references resource_requests
+Hibernate: 
+    alter table if exists allocation_logs 
+       add constraint FK5w2h89tyylxjwfaivyl1jol1w 
+       foreign key (vendor_id) 
+       references vendors
+Hibernate: 
+    alter table if exists resource_requests 
+       add constraint FKi0x7t9qsjbol8yeq27vvlcine 
+       foreign key (hospital_id) 
+       references hospitals
+Hibernate: 
+    alter table if exists vendor_inventory 
+       add constraint FK3pmkga9q6hx68wbvnyiobgpqm 
+       foreign key (vendor_id) 
+       references vendors
+2026-03-29T13:14:13.831+05:30  INFO 28152 --- [pandemic-supply-network] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-29T13:14:14.558+05:30  WARN 28152 --- [pandemic-supply-network] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-29T13:14:15.095+05:30  INFO 28152 --- [pandemic-supply-network] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-03-29T13:14:15.108+05:30  INFO 28152 --- [pandemic-supply-network] [           main] c.m.p.PandemicSupplyNetworkApplication   : Started PandemicSupplyNetworkApplication in 8.165 seconds (process running for 8.957)
+Hibernate: 
+    select
+        count(*) 
+    from
+        hospitals h1_0
+2026-03-29T13:14:15.421+05:30  INFO 28152 --- [pandemic-supply-network] [           main] com.medtech.psn.util.DataInitializer     : Seeding sample hospitals...
+Hibernate: 
+    insert 
+    into
+        hospitals
+        (contact_info, latitude, longitude, name, urgency_level, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        hospitals
+        (contact_info, latitude, longitude, name, urgency_level, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        hospitals
+        (contact_info, latitude, longitude, name, urgency_level, id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        count(*) 
+    from
+        vendors v1_0
+2026-03-29T13:14:15.475+05:30  INFO 28152 --- [pandemic-supply-network] [           main] com.medtech.psn.util.DataInitializer     : Seeding sample vendors...
+Hibernate: 
+    insert 
+    into
+        vendors
+        (latitude, longitude, name, id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vendor_inventory
+        (vendor_id, resource_type, quantity) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vendor_inventory
+        (vendor_id, resource_type, quantity) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vendors
+        (latitude, longitude, name, id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vendor_inventory
+        (vendor_id, resource_type, quantity) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        vendor_inventory
+        (vendor_id, resource_type, quantity) 
+    values
+        (?, ?, ?)
+2026-03-29T13:17:01.683+05:30  INFO 28152 --- [pandemic-supply-network] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-29T13:17:01.684+05:30  INFO 28152 --- [pandemic-supply-network] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-29T13:17:01.687+05:30  INFO 28152 --- [pandemic-supply-network] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-03-29T13:17:02.675+05:30  INFO 28152 --- [pandemic-supply-network] [nio-8080-exec-9] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 718 ms
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0
+Hibernate: 
+    select
+        al1_0.id,
+        al1_0.allocated_at,
+        al1_0.quantity_allocated,
+        al1_0.request_id,
+        al1_0.vendor_id 
+    from
+        allocation_logs al1_0

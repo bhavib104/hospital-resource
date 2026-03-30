@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandemic Supply Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            color: #0f172a;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Layout Wrappers */
+        .page-container {
+            width: 100%;
+            max-width: 900px;
+            padding: 40px 20px;
+        }
+        
+        /* LOGIN VIEW */
+        #login-view {
+            max-width: 400px;
+            margin: 10vh auto;
+            text-align: center;
+            animation: fadeIn 0.4s ease-out;
+        }
+        #login-view h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        #login-view p { color: #64748b; font-size: 0.95rem; margin-bottom: 30px; }
+        
+        .tabs { display: flex; background: #f1f5f9; border-radius: 8px; padding: 4px; margin-bottom: 24px; }
+        .tab { flex: 1; padding: 8px 16px; font-size: 0.9rem; font-weight: 500; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+        .tab.active { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .tab.inactive { color: #64748b; }
+
+        .form-group { text-align: left; margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 8px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px;
+            font-size: 0.95rem; font-family: 'Inter', sans-serif; box-sizing: border-box; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: #0f172a; }
+
+        .btn-primary {
+            width: 100%; padding: 10px; background: #0f172a; color: white; border: none; border-radius: 6px;
+            font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: 0.2s; font-family: 'Inter', sans-serif;
+        }
+        .btn-primary:hover { background: #1e293b; }
+        
+        .btn-outline {
+            padding: 10px 16px; background: white; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 6px;
+            font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: 0.2s; font-family: 'Inter', sans-serif;
+            display: inline-block;
+        }
+        .btn-outline:hover { background: #f8fafc; }
+
+        .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+        .btn-danger:hover { background: #fecaca; }
+
+        /* DASHBOARD VIEW */
+        #dashboard-view { display: none; animation: fadeIn 0.4s ease-out; }
+        .nav-bar { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 30px; }
+        .nav-bar h2 { margin: 0; font-size: 1.8rem; font-weight: 700; }
+        .nav-bar .subtitle { color: #64748b; font-size: 0.95rem; margin-top: 4px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        
+        .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .card h3 { margin-top: 0; font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; }
+        .card.dark { background: #f8fafc; }
+
+        .flex-row { display: flex; gap: 12px; }
+        .flex-row .form-group { flex: 1; }
+
+        pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; margin: 0; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body> <!-- Body Load Script Removed, doing inline Module -->
+
+    <div class="page-container">
+
+        <!-- LOGIN VIEW -->
+        <div id="login-view">
+            <h1>Login</h1>
+            <p>Select your role and organization</p>
+
+            <div class="tabs">
+                <div id="tab-hospital" class="tab active" onclick="setRole('hospital')">Hospital Role</div>
+                <div id="tab-vendor" class="tab inactive" onclick="setRole('vendor')">Vendor Role</div>
+            </div>
+
+            <div class="form-group" id="hospital-select-container">
+                <label>Select Hospital Profile</label>
+                <select id="login-hospital-select">
+                    <option>Loading hospitals from database...</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="vendor-select-container" style="display:none;">
+                <label>Select Vendor Profile</label>
+                <select id="login-vendor-select">
+                    <option>Loading vendors from database...</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" id="loginBtn" onclick="doLogin()">Authenticate & Log In</button>
+            <p style="font-size: 0.8rem; margin-top: 20px; color:#94a3b8;">Data is fetched live from PostgreSQL running in the background.</p>
+        </div>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view">
+            <div class="nav-bar">
+                <div>
+                    <h2 id="dash-title">Hospital Portal</h2>
+                    <div class="subtitle" id="dash-subtitle">Authenticated as: Loading...</div>
+                    <small id="dash-id" style="color:#cbd5e1; font-family:monospace;"></small>
+                </div>
+                <button class="btn-outline" onclick="doLogout()">Log out</button>
+            </div>
+
+            <div class="grid">
+                
+                <!-- HOSPITAL SPECIFIC TOOLS -->
+                <div class="card" id="hospital-tools" style="display: none;">
+                    <h3>🏥 Request Emergency Supplies</h3>
+                    <div class="form-group">
+                        <label>Resource Type</label>
+                        <select id="req-type">
+                            <option value="OXYGEN">Oxygen Cylinders</option>
+                            <option value="VENTILATOR">Ventilators</option>
+                            <option value="HOSPITAL_BED">Hospital Beds</option>
+                            <option value="PPE_KIT">PPE Kits</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity Needed</label>
+                        <input type="number" id="req-qty" value="150">
+                    </div>
+                    <button class="btn-primary" onclick="submitRequest()" style="background:#2563eb;">Step 1: Broadcast Request</button>
+                    <small style="display:block; margin-top:10px; color:#64748b;">(Must click this before AI Allocation)</small>
+                    
+                    <h3 style="margin-top: 30px;">🗺️ Find Nearest Live Facilities</h3>
+                    <div class="flex-row">
+                        <div class="form-group"><label>Lat</label><input type="text" id="geo-lat" value="12.97"></div>
+                        <div class="form-group"><label>Lng</label><input type="text" id="geo-lng" value="77.59"></div>
+                        <div class="form-group"><label>Rad (km)</label><input type="text" id="geo-rad" value="10"></div>
+                    </div>
+                    <button class="btn-outline" style="width: 100%;" onclick="fetchNearest()">Search Radii</button>
+                </div>
+
+                <!-- VENDOR SPECIFIC TOOLS -->
+                <div class="card" id="vendor-tools" style="display: none;">
+                    <h3>🏭 Update Factory Inventory</h3>
+                    <div class="form-group">
+                        <label>Resource Type</label>
+                        <select id="inv-type">
+                            <option value="0">OXYGEN</option>
+                            <option value="1">VENTILATOR</option>
+                            <option value="2">HOSPITAL_BED</option>
+                            <option value="3">MEDICINE</option>
+                            <option value="4">PPE_KIT</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>New Quantity</label>
+                        <input type="number" id="inv-qty" value="100">
+                    </div>
+                    <button class="btn-primary" onclick="updateInventory()">Sync Factory Stock</button>
+                </div>
+
+                <!-- SYSTEM CONTROLS & OUTPUT -->
+                <div class="card dark">
+                    <h3>💻 Global Administrative Controls</h3>
+                    <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 20px;">Use these commands during the demo to prove system functionality.</p>
+                    
+                    <button class="btn-outline btn-danger" style="width: 100%; margin-bottom: 12px; color: white; background: #dc2626; border:none;" onclick="triggerAI()">🚀 Step 2: Trigger AI Allocation Engine</button>
+                    
+                    <div class="flex-row" style="margin-bottom: 24px;">
+                        <button class="btn-outline" style="flex:1; border-color:#2563eb; color:#2563eb;" onclick="fetchStats()">📊 Global Stats</button>
+                        <button class="btn-outline" style="flex:1" onclick="fetchLogs()">📋 View Alloc Logs</button>
+                    </div>
+                    
+                    <button class="btn-outline" style="width: 100%; border-color:#94a3b8; color:#64748b; font-size: 0.8rem;" onclick="resetDemo()">🧹 Reset Demo State (Wipe Trials)</button>
+
+                    <h3 id="data-title" style="margin-top: 10px;">Output Viewer</h3>
+                    <pre id="data-content" style="min-height: 100px;">Awaiting command...</pre>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentRole = 'hospital';
+        let sessionId = null;
+        let sessionName = null;
+
+        // Auto-fetch dropdown populations on load
+        window.addEventListener('DOMContentLoaded', async () => {
+             if (location.protocol === 'file:') {
+                 alert("⚠️ IMPORTANT: You are opening this file directly. The dashboard will only work if you type http://localhost:8080/index.html in your browser URL bar!");
+             }
+             // fetch hospitals
+             fetch('/api/citizen/hospitals/nearest?latitude=12.97&longitude=77.59&radiusKm=1000')
+                .then(r => r.json())
+                .then(d => {
+                    const sel = document.getElementById('login-hospital-select');
+                    sel.innerHTML = '';
+                    d.forEach(h => {
+                         let opt = document.createElement('option');
+                         opt.value = h.id;
+                         opt.text = h.name + ' (Urgency Level ' + h.urgencyLevel + ')';
+                         sel.appendChild(opt);
+                    });
+                }).catch(e => {
+                    document.getElementById('login-hospital-select').innerHTML = '<option>Error: Backend Offline</option>';
+                });
+             
+             // fetch vendors
+             fetch('/api/vendors')
+                .then(r => r.json())
+                .then(d => {
+                    const sel = document.getElementById('login-vendor-select');
+                    sel.innerHTML = '';
+                    d.forEach(v => {
+                         let opt = document.createElement('option');
+                         opt.value = v.id;
+                         opt.text = v.name;
+                         sel.appendChild(opt);
+                    });
+                });
+        });
+
+        function setRole(role) {
+            currentRole = role;
+            document.getElementById('tab-hospital').className = role === 'hospital' ? 'tab active' : 'tab inactive';
+            document.getElementById('tab-vendor').className = role === 'vendor' ? 'tab active' : 'tab inactive';
+            
+            document.getElementById('hospital-select-container').style.display = role === 'hospital' ? 'block' : 'none';
+            document.getElementById('vendor-select-container').style.display = role === 'vendor' ? 'block' : 'none';
+        }
+
+        async function doLogin() {
+            if (currentRole === 'hospital') {
+                const sel = document.getElementById('login-hospital-select');
+                if(!sel.value || sel.value.includes("Error")) return alert("Cannot login without database connection.");
+                sessionId = sel.value;
+                sessionName = sel.options[sel.selectedIndex].text;
+                
+                document.getElementById('hospital-tools').style.display = 'block';
+                document.getElementById('vendor-tools').style.display = 'none';
+                document.getElementById('dash-title').innerText = "Healthcare Facility Portal";
+            } else {
+                const sel = document.getElementById('login-vendor-select');
+                if(!sel.value || sel.value.includes("Error")) return alert("Cannot login without database connection.");
+                sessionId = sel.value;
+                sessionName = sel.options[sel.selectedIndex].text;
+                
+                document.getElementById('hospital-tools').style.display = 'none';
+                document.getElementById('vendor-tools').style.display = 'block';
+                document.getElementById('dash-title').innerText = "Supplier & Logistics Portal";
+            }
+            
+            document.getElementById('dash-subtitle').innerText = "Authenticated as: " + sessionName;
+            document.getElementById('dash-id').innerText = sessionId;
+
+            document.getElementById('login-view').style.display = 'none';
+            document.getElementById('dashboard-view').style.display = 'block';
+        }
+
+        function doLogout() {
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('login-view').style.display = 'block';
+            document.getElementById('data-content').innerText = "Awaiting command...";
+        }
+
+        function showOut(title, json) {
+            document.getElementById('data-title').innerText = title;
+            document.getElementById('data-content').innerText = typeof json === 'object' ? JSON.stringify(json, null, 2) : json;
+        }
+
+        // --- HTTP Actions ---
+
+        async function fetchNearest() {
+            const lat = document.getElementById('geo-lat').value;
+            const lng = document.getElementById('geo-lng').value;
+            const rad = document.getElementById('geo-rad').value;
+            showOut("Searching nearest...", "");
+            const res = await fetch(`/api/citizen/hospitals/nearest?latitude=${lat}&longitude=${lng}&radiusKm=${rad}`);
+            showOut("Nearest Facilities JSON", await res.json());
+        }
+
+        async function submitRequest() {
+            const body = {
+                hospitalId: sessionId,
+                resourceType: document.getElementById('req-type').value,
+                quantityRequested: document.getElementById('req-qty').value
+            };
+            showOut("Submitting request...", "");
+            const res = await fetch('/api/requests', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+            });
+            showOut("Request Submitted! Now, trigger the AI Allocation Engine to fulfill it.", await res.json());
+        }
+
+        async function updateInventory() {
+            const resType = document.getElementById('inv-type');
+            const typeStr = resType.options[resType.selectedIndex].text;
+            const body = {
+                inventory: {
+                    [typeStr]: parseInt(document.getElementById('inv-qty').value)
+                }
+            };
+            showOut("Syncing stock...", "");
+            const res = await fetch(`/api/vendors/${sessionId}/inventory`, {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+            });
+            showOut("Inventory Sync Response", await res.json());
+        }
+
+        async function triggerAI() {
+            showOut("Engine running Phase 1 & 2...", "");
+            const res = await fetch('/api/allocation/trigger', { method: 'POST' });
+            showOut("AI Engine Final Allocations", await res.text());
+        }
+
+        async function fetchStats() {
+            const res = await fetch('/api/allocation/stats');
+            showOut("Global Statistics", await res.json());
+        }
+
+        async function fetchLogs() {
+            const res = await fetch('/api/allocation/logs');
+            showOut("Allocation Traceability Logs", await res.json());
+        }
+
+        async function resetDemo() {
+            if(!confirm("Are you sure you want to wipe all trial data and reset to initial state?")) return;
+            showOut("Resetting system...", "");
+            const res = await fetch('/api/allocation/reset', { method: 'POST' });
+            showOut("System Reset!", await res.text());
+            await refreshLists();
+            // If logged in, logout to reflect fresh state
+            doLogout();
+        }
+
+        async function refreshLists() {
+            // fetch hospitals
+             const hRes = await fetch('/api/citizen/hospitals/nearest?latitude=12.97&longitude=77.59&radiusKm=1000');
+             const hospitals = await hRes.json();
+             const hSel = document.getElementById('login-hospital-select');
+             hSel.innerHTML = '';
+             hospitals.forEach(h => {
+                  let opt = document.createElement('option');
+                  opt.value = h.id;
+                  opt.text = h.name + ' (Urgency Level ' + h.urgencyLevel + ')';
+                  hSel.appendChild(opt);
+             });
+             
+             // fetch vendors
+             const vRes = await fetch('/api/vendors');
+             const vendors = await vRes.json();
+             const vSel = document.getElementById('login-vendor-select');
+             vSel.innerHTML = '';
+             vendors.forEach(v => {
+                  let opt = document.createElement('option');
+                  opt.value = v.id;
+                  opt.text = v.name;
+                  vSel.appendChild(opt);
+             });
+        }
+    </script>
+</body>
+</html>

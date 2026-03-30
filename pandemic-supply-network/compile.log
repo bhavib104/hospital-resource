@@ -1,0 +1,23 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.medtech:psn >---------------------------
+[INFO] Building pandemic-supply-network 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ psn ---
+[INFO] Deleting C:\Users\bhavi\.gemini\antigravity\scratch\pandemic-supply-network\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ psn ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ psn ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 25 source files with javac [debug release 17] to target\classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.402 s
+[INFO] Finished at: 2026-03-29T17:09:01+05:30
+[INFO] ------------------------------------------------------------------------
